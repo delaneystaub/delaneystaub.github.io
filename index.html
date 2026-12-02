@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delaney Staub | Biomedical Engineering Portfolio</title>
+<meta name="description" content="Engineering portfolio of Delaney Staub, biomedical engineering student at CU Boulder with an electrical engineering minor: PCB design, RF, optics, sensor integration and design for manufacturing.">
+<meta property="og:title" content="Delaney Staub | Biomedical Engineering Portfolio">
+<meta property="og:description" content="Engineering portfolio of Delaney Staub, biomedical engineering student at CU Boulder with an electrical engineering minor: PCB design, RF, optics, sensor integration and design for manufacturing.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: a drawing-register portfolio. Each project and job is a row with a spec column (status, dates, type) beside the write-up. One accent, copper, used like a PCB trace. */
+  :root {
+    color-scheme: light;
+    --bg: #F2F4F1;
+    --fg: #15211C;
+    --muted: #54635B;
+    --rule: #C9D2CB;
+    --tint: #E3E9E4;
+    --copper: #A04B1B;
+    --green: #1F5A43;
+    --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0D1713;
+      --fg: #E6EEE9;
+      --muted: #9DB0A6;
+      --rule: #26372F;
+      --tint: #15231D;
+      --copper: #E8955B;
+      --green: #6FC29C;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0D1713;
+    --fg: #E6EEE9;
+    --muted: #9DB0A6;
+    --rule: #26372F;
+    --tint: #15231D;
+    --copper: #E8955B;
+    --green: #6FC29C;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    padding-block: 1.5rem 3rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 66rem; margin-inline: auto; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  .mono { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+
+  /* Top bar */
+  .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+  .topbar .mark { font-family: var(--font-display); font-weight: 700; }
+  .topbar nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  .topbar nav a { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+  .topbar nav a:hover { color: var(--copper); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: center; padding-block: 3.5rem 3rem; }
+  .hero h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 700; letter-spacing: -0.02em; }
+  .hero .lede { margin-top: 1.25rem; font-size: 1.2rem; max-width: 34rem; }
+  .spec { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.25rem; margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--rule); max-width: 34rem; }
+  .spec dt { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); padding-top: 0.15rem; }
+  .spec dd { margin: 0; min-width: 0; }
+  .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.5rem; }
+  .contact .email { font-family: var(--font-mono); font-size: 0.95rem; overflow-wrap: anywhere; }
+  .btn { font: inherit; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; background: transparent; color: var(--fg); border: 1px solid var(--rule); padding: 0.35rem 0.75rem; cursor: pointer; }
+  .btn:hover { border-color: var(--copper); color: var(--copper); }
+  .linkout { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--copper); }
+  .board { width: 100%; height: auto; max-width: 100%; display: block; }
+  .board .trace { fill: none; stroke: var(--copper); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .board .pad { fill: var(--bg); stroke: var(--copper); stroke-width: 3; }
+  .board .via { fill: var(--copper); }
+  .board text { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; }
+
+  /* Sections */
+  section { padding-top: 1rem; margin-top: 2.5rem; }
+  section > h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); padding-bottom: 1rem; }
+  .group-label { margin: 1.5rem 0 0.5rem; }
+
+  .row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem 2.5rem; padding-block: 1.75rem; border-top: 1px solid var(--rule); }
+  .row > * { min-width: 0; }
+  .meta { display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start; }
+  .meta .dates { font-family: var(--font-mono); font-size: 0.85rem; }
+  .meta .kind { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+  .status { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .status::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--copper); }
+  .status.done { color: var(--green); }
+  .status.done::before { background: transparent; border: 2px solid var(--green); }
+  .status.live { color: var(--copper); }
+
+  .entry h3 { font-size: clamp(1.25rem, 2.6vw, 1.6rem); letter-spacing: -0.01em; }
+  .entry .where { margin-top: 0.4rem; color: var(--muted); font-size: 0.95rem; }
+  .entry .body { display: grid; gap: 0.9rem; margin-top: 1rem; max-width: 44rem; }
+  .entry .body strong { font-weight: 600; }
+  .entry ul.points { display: grid; gap: 0.5rem; margin-top: 1rem; max-width: 44rem; }
+  .entry ul.points li { padding-left: 1.1rem; position: relative; }
+  .entry ul.points li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.5rem; height: 2px; background: var(--copper); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.1rem; }
+  .tags li { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.03em; padding: 0.15rem 0.55rem; background: var(--tint); color: var(--fg); }
+  .note { margin-top: 1rem; color: var(--muted); font-size: 0.9rem; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: 2rem; border-top: 1px solid var(--rule); padding-top: 1.75rem; }
+  .skills h3 { font-size: 1.05rem; margin-bottom: 0.6rem; }
+  .skills li { padding-block: 0.2rem; }
+  .skills .cert { color: var(--muted); font-size: 0.9rem; }
+
+  /* Education */
+  .edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem 3rem; border-top: 1px solid var(--rule); padding-top: 1.75rem; }
+  .edu > div { min-width: 0; }
+  .edu h3 { font-size: 1.1rem; }
+  .edu .sub { color: var(--muted); font-size: 0.95rem; margin-top: 0.25rem; }
+  .edu ul { margin-top: 0.9rem; display: grid; gap: 0.4rem; }
+  .edu .mono { margin-top: 1.25rem; display: block; }
+
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding-block: 2.5rem 2rem; }
+    .board { max-width: 26rem; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+    .meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  .contact .email, .contact .phone { font-family: var(--font-mono); font-size: 0.95rem; text-decoration: none; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+  .contact .email:hover, .contact .phone:hover { color: var(--copper); border-bottom-color: var(--copper); }
+  .contact .resume { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; padding: 0.4rem 0.8rem; border: 1px solid var(--copper); color: var(--copper); }
+  .contact .resume:hover { background: var(--copper); color: var(--bg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <span class="mark">Delaney Staub</span>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Delaney Staub</h1>
+      <p class="lede">Biomedical engineering student building electrical systems, optics and hardware that can be manufactured.</p>
+      <dl class="spec">
+        <dt>Degree</dt><dd>B.S. Biomedical Engineering, May 2027</dd>
+        <dt>Minor</dt><dd>Electrical Engineering</dd>
+        <dt>School</dt><dd>University of Colorado Boulder</dd>
+        <dt>Focus</dt><dd>PCB design, RF, sensor integration, two-photon microscopy, design for manufacturing</dd>
+      </dl>
+      <div class="contact">
+        <a class="email" href="mailto:delaney.staub@gmail.com">delaney.staub@gmail.com</a>
+        <a class="phone" href="tel:+19496125280">(949) 612-5280</a>
+        <a class="linkout" href="https://www.linkedin.com/in/delaneystaub" target="_blank" rel="noopener noreferrer">LinkedIn &rarr;</a>
+        <a class="resume" href="Delaney_Staub_Resume.pdf" download>Resume (PDF)</a>
+      </div>
+    </div>
+    <svg class="board" viewBox="0 0 400 300" role="img" aria-label="Decorative printed circuit board traces">
+      <path class="trace" d="M0 60 H120 L150 90 V150 L180 180 H400"/>
+      <path class="trace" d="M0 120 H70 L100 150 H130"/>
+      <path class="trace" d="M400 40 H300 L270 70 V110 L240 140 H200"/>
+      <path class="trace" d="M60 300 V230 L90 200 H220 L250 230 V300"/>
+      <path class="trace" d="M400 250 H330 L310 230"/>
+      <circle class="pad" cx="130" cy="150" r="6"/>
+      <circle class="pad" cx="200" cy="140" r="6"/>
+      <circle class="pad" cx="310" cy="230" r="6"/>
+      <circle class="via" cx="120" cy="60" r="4"/>
+      <circle class="via" cx="220" cy="200" r="4"/>
+      <text x="108" y="176">TP1</text>
+      <text x="186" y="126">TP2</text>
+      <text x="318" y="224">RF_IN</text>
+    </svg>
+  </div>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <p class="mono group-label">In progress</p>
+
+    <article class="row entry">
+      <div class="meta">
+        <span class="status live">In progress</span>
+        <span class="dates">Oct 2026 &ndash; present</span>
+        <span class="kind">Laboratory project</span>
+      </div>
+      <div>
+        <h3>Wearable Two-Photon Microscopy Imaging Device</h3>
+        <p class="where">BOLTS Lab (Boulder Optical Laboratory for Translational Science), mentored by Dr. Yide Zhang</p>
+        <div class="body">
+          <p>The project started as a recreation of the 1-gram wireless mesoscope from Zhang et al., built for rodents. It has since pivoted to a watch-style wearable for humans, with the goal of measuring vital signs more accurately than the health watches on the market.</p>
+          <p><strong>Status, Nov 2026.</strong> The software has its skeleton in place and the PCBs are being manufactured overseas. Sensor and camera integration follows once the hardware arrives.</p>
+          <p><strong>My role.</strong> On a two-person team with lab funding, I develop the PCB components, the software integration and the sensor application. My partner leads the structure and the two-photon microscopy integration.</p>
+        </div>
+        <ul class="tags" aria-label="Skills used">
+          <li>PCB design</li><li>Sensor integration</li><li>Software integration</li><li>Two-photon microscopy</li>
+        </ul>
+        <p class="note">Development files and models available on request.</p>
+      </div>
+    </article>
+
+    <article class="row entry">
+      <div class="meta">
+        <span class="status live">In progress</span>
+        <span class="dates">Aug 2026 &ndash; present</span>
+        <span class="kind">Capstone design project</span>
+      </div>
+      <div>
+        <h3>MRI-Compatible Cyclical Tri-Compartment Knee Loading Device</h3>
+        <p class="where">Neu Lab, University of Colorado Boulder, mentored by Dr. Corey Neu</p>
+        <div class="body">
+          <p>The device loads the cartilage in each knee compartment during MRI so that streaming potentials can be calculated. The aim is clinical-trial data on osteoarthritis risk in patients after ACL reconstruction, for pre-osteoarthritis diagnosis.</p>
+          <p>Little research exists on loading the knee compartments individually, so the team needed extensive literature review and finite point analysis to prove the concept before design. The device has to work inside a 3.0 T MRI and fit under the size limit of the knee coil, which restricts both materials and structure.</p>
+          <p><strong>Status, Nov 2026.</strong> The structure is in manufacturing, and the sensor systems are being tested and calibrated.</p>
+          <p><strong>My role.</strong> The team has six members and roles overlap. Everyone handles research, individual concepts and prototypes, reporting and finite point analysis. My own responsibilities are quality and user assurance, test and systems, electrical system analysis, and CAD for manufacturing.</p>
+        </div>
+        <ul class="tags" aria-label="Skills used">
+          <li>CAD for manufacturing</li><li>Electrical systems</li><li>Test and systems</li><li>Quality assurance</li><li>Finite point analysis</li>
+        </ul>
+        <p class="note">Development files and models available on request.</p>
+      </div>
+    </article>
+
+    <p class="mono group-label">Completed</p>
+
+    <article class="row entry">
+      <div class="meta">
+        <span class="status done">Completed</span>
+        <span class="dates">Jun &ndash; Aug 2026</span>
+        <span class="kind">Internship project</span>
+      </div>
+      <div>
+        <h3>RF Signaling Integrated PCB</h3>
+        <p class="where">Delphi Engineering, Irvine, CA, managed by Anthony (Tony) Clark</p>
+        <div class="body">
+          <p>An individual project: a printed circuit board that combines RF outputs and input readings for high-range, high-rate sensing of specified objects, intended for integration into aeronautic vehicles.</p>
+          <p><strong>My role.</strong> I started the project from scratch. I built and tested the base circuit, designed the PCB layout, integrated the RF system, and worked toward a longer output and sensing range than currently available RF systems. I reported research and test data to senior executives.</p>
+          <p>The board was manufactured in house before my internship ended. Full-time engineers have continued its development since.</p>
+        </div>
+        <ul class="tags" aria-label="Skills used">
+          <li>PCB design</li><li>RF systems</li><li>Circuit design and testing</li><li>Altium</li>
+        </ul>
+        <p class="note">Design files and methods cannot be shared for this project.</p>
+      </div>
+    </article>
+
+    <article class="row entry">
+      <div class="meta">
+        <span class="status done">Completed</span>
+        <span class="dates">Aug &ndash; Dec 2025</span>
+        <span class="kind">Class project</span>
+      </div>
+      <div>
+        <h3>Feedback Sensor Robot</h3>
+        <p class="where">Electronics Design Laboratory, supervised by Dr. Stephen Dunbar</p>
+        <div class="body">
+          <p>A semester-long project to build a cart robot that moves based on sensor feedback, using motors, ultrasonic sensors, circuit components and several Arduinos.</p>
+          <p>I paired an RF remote controller with ultrasonic sensors on the cart. The ultrasonic input overrides the RF directional commands, so the cart avoids crashes. Two Arduinos ran the cart, each reading from and giving feedback to the other.</p>
+          <p><strong>My role.</strong> Working individually, I drew every schematic and developed the circuits, and I tested input and output voltages with oscilloscopes, AD3s and running the cart.</p>
+        </div>
+        <ul class="tags" aria-label="Skills used">
+          <li>Circuit design</li><li>Sensor integration</li><li>Arduino</li><li>Oscilloscope and AD3 testing</li>
+        </ul>
+        <p class="note">Development files and models available on request.</p>
+      </div>
+    </article>
+
+    <article class="row entry">
+      <div class="meta">
+        <span class="status done">Completed</span>
+        <span class="dates">Jun &ndash; Jul 2024</span>
+        <span class="kind">Personal project</span>
+      </div>
+      <div>
+        <h3>C++ Replica of Twitter</h3>
+        <p class="where">Self-directed</p>
+        <div class="body">
+          <p>I built a terminal version of Twitter to apply the C++ I had learned in class to a real application. It has front-end and back-end code, password-protected accounts and private account information.</p>
+          <p>Users log in to their own accounts, read posts from other users, publish and delete their own posts, and comment on and like other posts.</p>
+          <p><strong>My role.</strong> I wrote and debugged all of it, which deepened my understanding of C++ across multiple file types and of front-end and back-end structure.</p>
+        </div>
+        <ul class="tags" aria-label="Skills used">
+          <li>C++</li><li>Front end and back end</li><li>Account security</li>
+        </ul>
+        <p class="note">Development files available on request.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <article class="row entry">
+      <div class="meta">
+        <span class="dates">May &ndash; Aug 2026</span>
+        <span class="kind">Irvine, CA</span>
+      </div>
+      <div>
+        <h3>PCB Design Intern</h3>
+        <p class="where">Delphi Engineering</p>
+        <ul class="points">
+          <li>Designed and modified PCB layouts in Altium, and refined them through functional and in-circuit testing.</li>
+          <li>Created and reviewed electrical schematics and PCB designs against engineering and manufacturing requirements.</li>
+          <li>Worked with a team of engineers to troubleshoot and refine PCB functionality and manufacturability.</li>
+          <li>Led the RF Signaling Integrated PCB as an individual project (see Projects).</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="row entry">
+      <div class="meta">
+        <span class="dates">Dec 2025 &ndash; Feb 2026</span>
+        <span class="kind">Oceanside, CA</span>
+      </div>
+      <div>
+        <h3>Machining / R&amp;D Intern</h3>
+        <p class="where">BMW Precision Machining</p>
+        <ul class="points">
+          <li>Used CAD tools to assist with component design and engineering development for medical device applications.</li>
+          <li>Gained hands-on experience with product design, manufacturing processes and quality requirements.</li>
+          <li>Contributed significantly to the design and optimization of a product sold to a large-scale medical company.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div>
+        <h3>Design and CAD</h3>
+        <ul>
+          <li>PCB design (Altium)</li>
+          <li>SolidWorks</li>
+          <li>Design for manufacturing</li>
+          <li>Finite point analysis</li>
+          <li class="cert">SolidWorks Associate certified</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Electrical</h3>
+        <ul>
+          <li>Circuit design and analysis</li>
+          <li>Radio frequency (RF)</li>
+          <li>Sensor integration</li>
+          <li>Oscilloscope and AD3 testing</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Optics and biomedical</h3>
+        <ul>
+          <li>Two-photon microscopy</li>
+          <li>Biomedical optics</li>
+          <li>Biological systems</li>
+          <li>Fluid mechanics under strain variation</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Software and practice</h3>
+        <ul>
+          <li>C++, Python, MATLAB, R</li>
+          <li>LaTeX</li>
+          <li>Research and development</li>
+          <li>Technical writing</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu">
+      <div>
+        <h3>University of Colorado Boulder</h3>
+        <p class="sub">B.S. Biomedical Engineering, minor in Electrical Engineering. Expected May 2027.</p>
+        <span class="mono">Relevant coursework</span>
+        <ul>
+          <li>BMEN 4010, Biomedical Engineering Capstone</li>
+          <li>ECEN 4006, Biomedical Optics</li>
+          <li>ECEN 2270, Electrical Design Laboratory</li>
+          <li>BMEN 1025, Computer Aided Design and Fabrication</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Certification</h3>
+        <p class="sub">SOLIDWORKS Associate, issued May 2024. Credential ID C-MAPDFJXS6W.</p>
+        <span class="mono">Languages</span>
+        <ul><li>French, professional working proficiency</li></ul>
+        <span class="mono">Involvement</span>
+        <ul>
+          <li>Society of Women Engineers</li>
+          <li>Biomedical Engineering Society</li>
+          <li>CU Girl Gains, co-founder, 2024 &ndash; present</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mono">Updated December 2026</span>
+    <span class="mono">Models and development files available on request</span>
+  </footer>
+</div>
+</body>
+</html>
